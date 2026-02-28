@@ -1,26 +1,20 @@
-import { StyleSheet, Text, View, ScrollView, Pressable } from "react-native";
 import React from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
-const ToDoList = () => {
+interface ToDoListProp {
+  tasks: String[];
+}
+
+const ToDoList = ({ tasks }: ToDoListProp) => {
   return (
     <ScrollView>
-      <Pressable>
-        <View style={[styles.task, styles.completed]}>
-          <Text style={styles.taskText}>Do laundry</Text>
-        </View>
-      </Pressable>
-
-      <Pressable>
-        <View style={[styles.task]}>
-          <Text style={styles.taskText}>Go to gym</Text>
-        </View>
-      </Pressable>
-
-      <Pressable>
-        <View style={[styles.task, styles.completed]}>
-          <Text style={styles.taskText}>Walk dog</Text>
-        </View>
-      </Pressable>
+      {tasks.map((item, i) => (
+        <Pressable key={i}>
+          <View style={[styles.task, styles.incomplete]}>
+            <Text style={styles.taskText}>{item}</Text>
+          </View>
+        </Pressable>
+      ))}
     </ScrollView>
   );
 };
@@ -35,6 +29,9 @@ const styles = StyleSheet.create({
   },
   completed: {
     backgroundColor: "#e0e0e0",
+  },
+  incomplete: {
+    backgroundColor: "#fff",
   },
   taskText: {
     fontSize: 16,
